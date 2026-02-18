@@ -1,0 +1,119 @@
+object frmMain: TfrmMain
+  Left = 2408
+  Height = 574
+  Top = 193
+  Width = 1073
+  Caption = 'Locator'
+  ClientHeight = 574
+  ClientWidth = 1073
+  LCLVersion = '4.4.0.0'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  OnShow = FormShow
+  object ebtn_search: TEditButton
+    Left = 0
+    Height = 35
+    Top = 0
+    Width = 1073
+    Align = alTop
+    ButtonCaption = 'GO'
+    ButtonWidth = 40
+    MaxLength = 0
+    NumGlyphs = 1
+    PasswordChar = #0
+    PopupMenu = PopupMenu1
+    TabOrder = 0
+    Text = 'ebtn_search'
+    OnButtonClick = ebtn_searchButtonClick
+    OnChange = ebtn_searchChange
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Height = 20
+    Top = 554
+    Width = 1073
+    Panels = <>
+  end
+  object sg_result: TStringGrid
+    Left = 0
+    Height = 499
+    Top = 35
+    Width = 1073
+    Align = alClient
+    ColCount = 2
+    ColSizingCursor = crMultiDrag
+    Columns = <    
+      item
+        Font.Style = [fsBold]
+        PickList.Strings = (
+          'Name'
+          'Location'
+        )
+        Title.Caption = 'Name'
+        Width = 187
+      end    
+      item
+        PickList.Strings = (
+          'Location'
+        )
+        ReadOnly = True
+        Title.Caption = 'Location'
+        Width = 372
+      end>
+    FixedCols = 0
+    MouseWheelOption = mwGrid
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect, goSmoothScroll]
+    RowCount = 2
+    TabOrder = 2
+    OnMouseDown = sg_resultMouseDown
+    ColWidths = (
+      187
+      372
+    )
+  end
+  object ProgressBar1: TProgressBar
+    Left = 0
+    Height = 20
+    Top = 534
+    Width = 1073
+    Align = alBottom
+    TabOrder = 3
+    Visible = False
+  end
+  object pop_locn: TPopupMenu
+    Left = 624
+    Top = 48
+    object MenuItem1: TMenuItem
+      Caption = 'Copy to clipboard'
+      OnClick = MenuItem1Click
+    end
+    object MenuItem2: TMenuItem
+      Caption = 'Terminal here'
+      OnClick = MenuItem2Click
+    end
+    object MenuItem3: TMenuItem
+      Caption = 'File browser here'
+      OnClick = MenuItem3Click
+    end
+  end
+  object pop_name: TPopupMenu
+    Left = 624
+    Top = 128
+    object MenuItem4: TMenuItem
+      Caption = 'Copy to clipboard'
+      OnClick = MenuItem4Click
+    end
+    object MenuItem5: TMenuItem
+      Caption = 'Search again'
+      OnClick = MenuItem5Click
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    Left = 816
+    Top = 56
+    object MenuItem6: TMenuItem
+      Caption = 'Update Database'
+      OnClick = MenuItem6Click
+    end
+  end
+end
